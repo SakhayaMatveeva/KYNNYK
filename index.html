@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="sah">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>✨ Ааҕааччы күннүгэ ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:'Comfortaa','Nunito',system-ui,'Segoe UI',sans-serif;
+    background:
+      radial-gradient(circle at 18% -5%, #4b2088 0%, #2a1050 35%, #140829 65%, #08020f 100%);
+    color:#2b1a4a;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ---------- ЗВЁЗДНОЕ НЕБО ---------- */
+  #sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .star{
+    position:absolute;background:#fff;border-radius:50%;
+    animation:tw 3s infinite ease-in-out;
+    box-shadow:0 0 6px rgba(255,255,255,.9);
+  }
+  @keyframes tw{0%,100%{opacity:.12;transform:scale(.6)}50%{opacity:1;transform:scale(1.25)}}
+
+  .castle{
+    position:fixed;bottom:-8vh;left:50%;transform:translateX(-50%);
+    font-size:46vh;line-height:1;opacity:.07;pointer-events:none;z-index:0;
+    filter:blur(1.5px);
+  }
+
+  /* ---------- ШАПКА ---------- */
+  header{position:relative;z-index:2;text-align:center;padding:30px 16px 6px}
+  h1{
+    font-family:'Comfortaa',sans-serif;font-weight:700;
+    font-size:clamp(24px,5.4vw,44px);
+    margin:0;letter-spacing:.5px;
+    background:linear-gradient(180deg,#fffbe6 0%,#ffd76e 38%,#ffa72e 62%,#ffe9a8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(90,40,160,.55)) drop-shadow(0 0 22px rgba(255,215,110,.55));
+  }
+  .subtitle{
+    margin:8px 0 0;color:#d9c4ff;font-size:clamp(12px,2.6vw,15px);
+    letter-spacing:2px;text-transform:uppercase;opacity:.85;
+  }
+
+  /* ---------- ОСНОВНОЙ БЛОК ---------- */
+  main{position:relative;z-index:2;max-width:820px;margin:0 auto;padding:18px 16px 60px}
+
+  .card{
+    position:relative;
+    background:linear-gradient(180deg,#fffdf7 0%,#fdf2e2 100%);
+    border-radius:30px;
+    padding:20px 20px 14px;
+    border:3px solid #ffd76e;
+    box-shadow:
+      0 24px 55px rgba(0,0,0,.55),
+      0 0 0 8px rgba(255,255,255,.06),
+      0 0 45px rgba(255,200,90,.25);
+  }
+  .card::before{
+    content:"✨";
+    position:absolute;top:-18px;left:50%;transform:translateX(-50%);
+    font-size:26px;
+    filter:drop-shadow(0 0 10px rgba(255,215,110,.9));
+  }
+
+  .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+  .badge{
+    background:linear-gradient(180deg,#efe4ff,#dcc9ff);
+    color:#5b2fb0;font-weight:700;font-size:14px;
+    padding:7px 16px;border-radius:999px;
+    box-shadow:0 3px 0 rgba(140,100,220,.35);
+    white-space:nowrap;
+  }
+  .badge.score{
+    background:linear-gradient(180deg,#fff3c9,#ffe08a);color:#8a5a00;
+    box-shadow:0 3px 0 rgba(200,140,0,.35);
+  }
+
+  .stars{display:flex;gap:6px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+  .starIcon{
+    font-size:23px;opacity:.2;filter:grayscale(1);
+    transition:all .3s;display:inline-block;
+  }
+  .starIcon.on{
+    opacity:1;filter:none;
+    animation:pop .45s ease;
+    text-shadow:0 0 14px rgba(255,200,60,.95);
+  }
+  @keyframes pop{
+    0%{transform:scale(.4) rotate(-35deg)}
+    60%{transform:scale(1.4) rotate(12deg)}
+    100%{transform:scale(1) rotate(0)}
+  }
+
+  /* ---------- ПОЛЯ ---------- */
+  .field{margin-bottom:15px}
+  .field label{
+    display:flex;align-items:center;gap:8px;
+    font-weight:700;font-size:13.5px;color:#6a3fb5;
+    margin-bottom:6px;letter-spacing:.2px;
+  }
+  .field label .ic{font-size:16px;filter:drop-shadow(0 1px 2px rgba(120,70,220,.35))}
+  textarea{
+    width:100%;min-height:66px;resize:vertical;
+    border:2px dashed #d8c4f5;
+    border-radius:18px;
+    padding:12px 15px;
+    font-family:inherit;font-size:15px;line-height:1.5;color:#3a2456;
+    background:rgba(255,255,255,.9);
+    outline:none;transition:.25s;
+    display:block;
+  }
+  textarea::placeholder{color:#b6a4d4;font-size:14px}
+  textarea:focus{
+    border-color:#a978ff;border-style:solid;
+    box-shadow:0 0 0 4px rgba(169,120,255,.18);
+    background:#fff;
+    transform:translateY(-1px);
+  }
+  textarea.filled{
+    border-style:solid;border-color:#ffd76e;background:#fffdf2;
+    box-shadow:0 0 0 3px rgba(255,215,110,.18);
+  }
+
+  /* ---------- КНОПКИ ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+    margin-top:24px;
+  }
+  .btn{
+    border:none;border-radius:999px;padding:13px 24px;
+    font-family:inherit;font-weight:700;font-size:15px;color:#fff;
+    cursor:pointer;position:relative;
+    background:linear-gradient(180deg,#b07bff,#7b4bff);
+    box-shadow:0 6px 0 #4c22b0, 0 10px 22px rgba(123,75,255,.45);
+    transition:transform .15s, box-shadow .15s, filter .15s;
+    letter-spacing:.3px;
+  }
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.06);
+    box-shadow:0 8px 0 #4c22b0, 0 14px 26px rgba(123,75,255,.5)}
+  .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #4c22b0}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;
+    box-shadow:0 6px 0 #4c22b0;filter:grayscale(.4)}
+  .btn.gold{
+    background:linear-gradient(180deg,#ffe08a,#ffb02e);color:#5a3200;
+    box-shadow:0 6px 0 #c47a00, 0 10px 22px rgba(255,176,46,.45);
+  }
+  .btn.gold:hover{box-shadow:0 8px 0 #c47a00,0 14px 26px rgba(255,176,46,.5)}
+  .btn.gold:active{box-shadow:0 3px 0 #c47a00}
+  .btn.pink{
+    background:linear-gradient(180deg,#ff9fd8,#ff5fb0);
+    box-shadow:0 6px 0 #b3236e, 0 10px 22px rgba(255,95,176,.45);
+  }
+  .btn.pink:hover{box-shadow:0 8px 0 #b3236e,0 14px 26px rgba(255,95,176,.5)}
+  .btn.pink:active{box-shadow:0 3px 0 #b3236e}
+
+  .hint{
+    text-align:center;color:#c4b0ec;font-size:12.5px;
+    margin-top:18px;letter-spacing:.4px;opacity:.85;
+  }
+
+  /* ---------- МОДАЛКА ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:120;
+    background:rgba(10,3,26,.75);
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+    display:none;align-items:center;justify-content:center;padding:18px;
+  }
+  .modal-backdrop.show{display:flex}
+  .modal-card{
+    width:min(560px,100%);max-height:84vh;overflow:auto;
+    background:linear-gradient(180deg,#fffdf7,#fbf0ff);
+    border:3px solid #ffd76e;border-radius:28px;padding:22px;
+    box-shadow:0 26px 65px rgba(0,0,0,.6), 0 0 45px rgba(255,200,90,.2);
+    animation:popIn .3s cubic-bezier(.2,1.4,.5,1);
+  }
+  @keyframes popIn{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-card h2{
+    margin:0 0 4px;font-family:'Comfortaa',sans-serif;font-size:22px;
+    color:#5b2fb0;text-align:center;
+  }
+  .modal-sub{text-align:center;color:#9b86c4;font-size:12.5px;margin:0 0 16px;letter-spacing:.5px}
+
+  .toc-list{display:flex;flex-direction:column;gap:10px}
+  .toc-item{
+    display:flex;align-items:center;gap:12px;
+    background:#fff;border:2px solid #e6d9ff;border-radius:18px;
+    padding:11px 13px;cursor:pointer;transition:.2s;
+  }
+  .toc-item:hover{border-color:#b98cff;transform:translateX(3px);
+    box-shadow:0 6px 18px rgba(150,100,255,.22)}
+  .toc-item.active{border-color:#ffd76e;background:#fffdf2;
+    box-shadow:0 0 0 3px rgba(255,215,110,.28)}
+  .toc-num{
+    flex:0 0 38px;height:38px;border-radius:50%;
+    background:linear-gradient(180deg,#b07bff,#7b4bff);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;font-size:15px;
+    box-shadow:0 3px 0 #4c22b0;
+  }
+  .toc-body{flex:1;min-width:0}
+  .toc-title{
+    font-weight:700;color:#3a2456;font-size:14.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .toc-sub{
+    font-size:12px;color:#9b86c4;margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .toc-stars{font-size:11px;letter-spacing:-1px;max-width:74px;overflow:hidden}
+  .del{
+    border:none;background:#ffe3ee;color:#d6337b;border-radius:50%;
+    width:32px;height:32px;cursor:pointer;font-size:14px;flex:0 0 auto;
+    transition:.2s;
+  }
+  .del:hover{background:#ffc3da;transform:scale(1.12)}
+
+  .modal-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+
+  /* ---------- ТОСТ ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:30px;z-index:200;
+    transform:translate(-50%,25px);
+    background:linear-gradient(180deg,#b07bff,#7b4bff);color:#fff;
+    padding:13px 26px;border-radius:999px;font-weight:700;font-size:14.5px;
+    box-shadow:0 12px 34px rgba(123,75,255,.65), 0 0 0 3px rgba(255,255,255,.12) inset;
+    opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,1.2,.4,1);
+    max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- ФЕЙЕРВЕРК ---------- */
+  #fw{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:150;
+  }
+
+  @media (max-width:520px){
+    .card{border-radius:24px;padding:16px 14px 10px}
+    .btn{padding:12px 18px;font-size:14px;flex:1 1 auto}
+    .toolbar{gap:9px}
+    textarea{min-height:60px;font-size:14.5px}
+  }
+</style>
+</head>
+<body>
+
+<div id="sky"></div>
+<div class="castle">🏰</div>
+
+<header>
+  <h1>✨ Ааҕааччы күннүгэ ✨</h1>
+  <p class="subtitle">Кыра ааҕааччы — улуу айанньыт</p>
+</header>
+
+<main>
+  <div class="card">
+    <div class="card-head">
+      <span class="badge">📄 Сирэй <b id="pageNum">1</b></span>
+      <span class="badge score">⭐ <b id="scoreText">0</b> / 7</span>
+    </div>
+
+    <div class="stars" id="starRow"></div>
+
+    <div id="form"></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn" id="prevBtn">◀ Инник</button>
+    <button class="btn gold" id="saveBtn">💾 Хатаа</button>
+    <button class="btn pink" id="nextBtn">Салҕыы ▶</button>
+    <button class="btn" id="tocBtn">📖 Иһинээҕитэ</button>
+  </div>
+
+  <p class="hint">Билинии: 7 хонууну толордоҕуна — фейерверк! 🎆</p>
+</main>
+
+<canvas id="fw"></canvas>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal-card">
+    <h2>📚 Иһинээҕитэ</h2>
+    <p class="modal-sub">Бары сирэйдэр эйигин кэтэһэллэр</p>
+    <div id="tocList" class="toc-list"></div>
+    <div class="modal-actions">
+      <button class="btn gold" id="newPageBtn">➕ Саҥа сирэй</button>
+      <button class="btn" id="closeModalBtn">Сап</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   1. КОНСТАНТЫ
+   ============================================================ */
+const STORAGE_KEY = 'aagaachchy_kunnuge_v1';
+
+const FIELDS = [
+  { key:'author',     icon:'✍️',  label:'Суруйааччы туһунан',
+    ph:'Суруйааччы аата, олоҕо, айымньылара...' },
+  { key:'title',      icon:'📖',  label:'Айымньы аата',
+    ph:'Айымньы аата...' },
+  { key:'heroes',     icon:'🦸',  label:'Сүрүн дьоруойдар',
+    ph:'Сүрүн дьоруойдар, кинилэр характерышпалара...' },
+  { key:'summary',    icon:'🌟',  label:'Сүрүн ис хоһооно / умнуллубат түгэн',
+    ph:'Туох туһунан айымньы? Саамай умнуллубат түгэн...' },
+  { key:'conclusion', icon:'🏁',  label:'Айымньы түмүгэ',
+    ph:'Айымньы хайдах түмүктэнэр?...' },
+  { key:'thoughts',   icon:'💭',  label:'Мин санааларым',
+    ph:'Мин тугу санаатым, тугу биллим?...' },
+  { key:'parent',     icon:'👨‍👩‍👧', label:'Төрөппүт санаата',
+    ph:'Төрөппүт санаата, сүбэтэ...' }
+];
+
+/* ============================================================
+   2. УТИЛИТЫ
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+    { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]
+  ));
+}
+
+function blankPage(){
+  const p = { celebrated:false };
+  FIELDS.forEach(f => p[f.key] = '');
+  return p;
+}
+
+function filledCount(p){
+  if (!p) return 0;
+  return FIELDS.filter(f => (p[f.key] || '').trim().length > 0).length;
+}
+
+/* ============================================================
+   3. СОСТОЯНИЕ (localStorage)
+   ============================================================ */
+let state = null;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    if (!d || !Array.isArray(d.pages) || d.pages.length === 0) return null;
+
+    d.pages = d.pages.map(p => {
+      const o = {};
+      FIELDS.forEach(f => {
+        o[f.key] = (p && typeof p[f.key] === 'string') ? p[f.key] : '';
+      });
+      o.celebrated = !!(p && p.celebrated);
+      return o;
+    });
+
+    let cur = parseInt(d.current, 10);
+    if (isNaN(cur)) cur = 0;
+    d.current = Math.min(Math.max(0, cur), d.pages.length - 1);
+    return d;
+  }catch(e){
+    return null;
+  }
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(e){
+    console.warn('Хатааһын сатаммата', e);
+  }
+}
+
+/* ============================================================
+   4. ЗВЁЗДНОЕ НЕБО
+   ============================================================ */
+(function buildSky(){
+  const sky = $('sky');
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 100; i++){
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.4 + 1;
+    s.style.width  = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = (Math.random() * 100) + '%';
+    s.style.top  = (Math.random() * 100) + '%';
+    s.style.animationDelay    = (Math.random() * 4) + 's';
+    s.style.animationDuration = (2.4 + Math.random() * 3.2) + 's';
+    frag.appendChild(s);
+  }
+  sky.appendChild(frag);
+})();
+
+/* ============================================================
+   5. ПОСТРОЕНИЕ ФОРМЫ
+   ============================================================ */
+const formEl = $('form');
+
+FIELDS.forEach(f => {
+  const wrap = document.createElement('div');
+  wrap.className = 'field';
+  wrap.innerHTML =
+    '<label><span class="ic">' + f.icon + '</span>' + esc(f.label) + '</label>' +
+    '<textarea data-key="' + f.key + '" placeholder="' + esc(f.ph) + '"></textarea>';
+  formEl.appendChild(wrap);
+});
+
+formEl.addEventListener('input', e => {
+  const t = e.target;
+  if (t.tagName !== 'TEXTAREA') return;
+
+  const page = state.pages[state.current];
+  page[t.dataset.key] = t.value;
+  t.classList.toggle('filled', t.value.trim().length > 0);
+
+  updateScore();
+  saveState();
+  maybeCelebrate();
+});
+
+/* ============================================================
+   6. РЕНДЕР
+   ============================================================ */
+function render(){
+  const page = state.pages[state.current];
+
+  $('pageNum').textContent = state.current + 1;
+
+  formEl.querySelectorAll('textarea').forEach(t => {
+    const v = page[t.dataset.key] || '';
+    t.value = v;
+    t.classList.toggle('filled', v.trim().length > 0);
+  });
+
+  updateScore();
+
+  $('prevBtn').disabled = (state.current === 0);
+
+  // если страница уже была отпразднована — не повторяем при загрузке
+  if (filledCount(page) === FIELDS.length && !page.celebrated){
+    page.celebrated = true;
+    saveState();
+  }
+}
+
+function updateScore(){
+  const page = state.pages[state.current];
+  const n = filledCount(page);
+
+  $('scoreText').textContent = n;
+
+  const row = $('starRow');
+  row.innerHTML = '';
+  FIELDS.forEach(f => {
+    const s = document.createElement('span');
+    const on = (page[f.key] || '').trim().length > 0;
+    s.className = 'starIcon' + (on ? ' on' : '');
+    s.textContent = '⭐';
+    s.title = f.label;
+    row.appendChild(s);
+  });
+}
+
+/* ============================================================
+   7. ТОСТ
+   ============================================================ */
+let toastTimer = null;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+/* ============================================================
+   8. ФЕЙЕРВЕРК
+   ============================================================ */
+const canvas = $('fw');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas(){
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width  = Math.floor(window.innerWidth  * dpr);
+  canvas.height = Math.floor(window.innerHeight * dpr);
+  canvas.style.width  = window.innerWidth  + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function spawnFirework(x, y){
+  const hue = Math.random() * 360;
+  const count = 55 + Math.floor(Math.random() * 40);
+  for (let i = 0; i < count; i++){
+    const a  = Math.random() * Math.PI * 2;
+    const sp = Math.random() * 5.2 + 1.1;
+    particles.push({
+      x: x, y: y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp,
+      life: 1,
+      decay: 0.008 + Math.random() * 0.013,
+      color: 'hsl(' + ((hue + Math.random() * 60) | 0) + ',100%,' + ((58 + Math.random() * 25) | 0) + '%)',
+      r: 1.6 + Math.random() * 2.2
+    });
+  }
+}
+
+function tick(){
+  ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+  for (let i = particles.length - 1; i >= 0; i--){
+    const p = particles[i];
+    p.vy += 0.05;
+    p.vx *= 0.985;
+    p.vy *= 0.985;
+    p.x += p.vx;
+    p.y += p.vy;
+    p.life -= p.decay;
+
+    if (p.life <= 0 || p.y > window.innerHeight + 40){
+      particles.splice(i, 1);
+      continue;
+    }
+
+    ctx.globalAlpha = Math.max(p.life, 0);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * p.life + 0.6, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(tick);
+}
+tick();
+
+function celebrate(){
+  toast('🎉 Бүтүннүү толордуҥ! 7 сулус! ⭐');
+
+  let n = 0;
+  const shoot = () => {
+    const x = (0.12 + Math.random() * 0.76) * window.innerWidth;
+    const y = (0.10 + Math.random() * 0.45) * window.innerHeight;
+    spawnFirework(x, y);
+    if (++n < 8) setTimeout(shoot, 240);
+  };
+  shoot();
+}
+
+function maybeCelebrate(){
+  const page = state.pages[state.current];
+  const n = filledCount(page);
+
+  if (n === FIELDS.length && !page.celebrated){
+    page.celebrated = true;
+    saveState();
+    celebrate();
+  } else if (n < FIELDS.length){
+    page.celebrated = false;
+  }
+}
+
+/* ============================================================
+   9. КНОПКИ
+   ============================================================ */
+
+// 💾 Хатаа
+$('saveBtn').addEventListener('click', () => {
+  saveState();
+  const n = filledCount(state.pages[state.current]);
+
+  // маленькие искры у кнопки
+  const r = $('saveBtn').getBoundingClientRect();
+  for (let i = 0; i < 3; i++){
+    setTimeout(() => spawnFirework(
+      r.left + r.width / 2 + (Math.random() - 0.5) * 90,
+      r.top  + (Math.random() - 0.5) * 40
+    ), i * 130);
+  }
+
+  toast(n === FIELDS.length
+    ? '💾 Хатанна! 7 сулус ылынныҥ! ⭐'
+    : '💾 Хатанна! (' + n + '/7 сулус)');
+});
+
+// ▶ Салҕыы
+$('nextBtn').addEventListener('click', () => {
+  const page = state.pages[state.current];
+
+  if (state.current === state.pages.length - 1){
+    if (filledCount(page) === 0){
+      toast('✍️ Бастаан бу сирэйи толор!');
+      return;
+    }
+    state.pages.push(blankPage());
+  }
+
+  state.current++;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('📄 Сирэй ' + (state.current + 1));
+});
+
+// ◀ Инник
+$('prevBtn').addEventListener('click', () => {
+  if (state.current === 0) return;
+  state.current--;
+  saveState();
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+/* ============================================================
+   10. ОГЛАВЛЕНИЕ (Иһинээҕитэ)
+   ============================================================ */
+const modal = $('modal');
+
+function openToc(){
+  const list = $('tocList');
+  list.innerHTML = '';
+
+  state.pages.forEach((p, i) => {
+    const n = filledCount(p);
+    const item = document.createElement('div');
+    item.className = 'toc-item' + (i === state.current ? ' active' : '');
+
+    const titleTxt  = (p.title || '').trim();
+    const authorTxt = (p.author || '').trim();
+
+    item.innerHTML =
+      '<div class="toc-num">' + (i + 1) + '</div>' +
+      '<div class="toc-body">' +
+        '<div class="toc-title">' + (titleTxt ? esc(titleTxt) : '<i>Аата суох сирэй</i>') + '</div>' +
+        '<div class="toc-sub">' + (authorTxt ? '✍️ ' + esc(authorTxt) : '—') + '</div>' +
+      '</div>' +
+      '<div class="toc-stars">' + '⭐'.repeat(n) + '</div>' +
+      '<button class="del" title="Сот">🗑</button>';
+
+    item.addEventListener('click', e => {
+      if (e.target.closest('.del')) return;
+      state.current = i;
+      saveState();
+      render();
+      closeToc();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    item.querySelector('.del').addEventListener('click', e => {
+      e.stopPropagation();
+      if (state.pages.length === 1){
+        toast('❗ Ханнык да буоллар биир сирэй хаалыахтаах');
+        return;
+      }
+      if (!confirm('Бу сирэйи сотуоххун баҕараҕын дуо?')) return;
+
+      state.pages.splice(i, 1);
+      if (state.current >= state.pages.length){
+        state.current = state.pages.length - 1;
+      }
+      saveState();
+      render();
+      openToc();
+      toast('🗑 Сирэй сотулунна');
+    });
+
+    list.appendChild(item);
+  });
+
+  modal.classList.add('show');
+}
+
+function closeToc(){ modal.classList.remove('show'); }
+
+$('tocBtn').addEventListener('click', openToc);
+$('closeModalBtn').addEventListener('click', closeToc);
+
+modal.addEventListener('click', e => {
+  if (e.target === modal) closeToc();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && modal.classList.contains('show')) closeToc();
+});
+
+// ➕ Саҥа сирэй
+$('newPageBtn').addEventListener('click', () => {
+  const cur = state.pages[state.current];
+  if (state.current === state.pages.length - 1 && filledCount(cur) === 0){
+    toast('✍️ Бастаан бу сирэйи толор!');
+    return;
+  }
+  state.pages.push(blankPage());
+  state.current = state.pages.length - 1;
+  saveState();
+  render();
+  closeToc();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('➕ Саҥа сирэй аһылынна');
+});
+
+/* ============================================================
+   11. СТАРТ
+   ============================================================ */
+state = loadState();
+if (!state){
+  state = { pages: [ blankPage() ], current: 0 };
+  saveState();
+}
+
+render();
+
+if (filledCount(state.pages[state.current]) > 0){
+  toast('👋 Сөҥҥүнэн! Суруйууҥ хатанна');
+}
+</script>
+</body>
+</html>
